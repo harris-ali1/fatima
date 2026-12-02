@@ -127,6 +127,173 @@ body {
 }
 .back:hover { background: var(--powder-light); }
 
+/* questions */
+.questions {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  position: relative;
+}
+.q-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.2rem;
+  color: var(--rose);
+  margin-bottom: 1rem;
+}
+.q-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.cta.small {
+  margin: 0;
+  padding: 0.7rem 2rem;
+}
+.cta.chosen {
+  background: #d96f93;
+  transform: scale(1.06);
+}
+.no {
+  z-index: 4;
+  transition: top 0.25s ease, left 0.25s ease;
+}
+.questions .back { align-self: center; }
+
+/* heart burst after the final yes */
+.burst {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  pointer-events: none;
+}
+.burst span {
+  position: absolute;
+  color: var(--rose);
+  font-size: 1.4rem;
+  animation: burst 1.6s ease-out forwards;
+}
+@keyframes burst {
+  0%   { transform: translate(0, 0) scale(0.4); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) scale(1.2); opacity: 0; }
+}
+
+/* tap-to-open screen (only shows if the browser blocks autoplay) */
+.envelope-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  background: linear-gradient(160deg, var(--powder-light), var(--powder) 55%, var(--blush));
+  animation: rise 0.6s ease;
+}
+.envelope {
+  font-size: 5rem;
+  animation: bob 2s ease-in-out infinite;
+}
+.envelope-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2rem;
+  color: var(--rose);
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50%      { transform: translateY(-12px) rotate(4deg); }
+}
+
+/* questions */
+.questions {
+  text-align: center;
+  overflow: visible;
+}
+.question + .question { margin-top: 2.5rem; }
+.q-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.1rem;
+  color: var(--rose);
+  margin-bottom: 1.25rem;
+}
+.q-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.choice {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 1.05rem;
+  min-width: 110px;
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.2s;
+}
+.choice.yes {
+  color: #fff;
+  background: var(--rose);
+  border: none;
+  box-shadow: 0 8px 20px rgba(228, 138, 168, 0.45);
+}
+.choice.yes:hover { transform: scale(1.06); }
+.choice.yes.picked { background: #d66d92; transform: scale(1.08); }
+.choice.no {
+  color: var(--rose);
+  background: var(--paper);
+  border: 2px solid var(--blush);
+}
+.final {
+  margin-top: 2.5rem;
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.4rem;
+  color: var(--rose);
+}
+
+/* heart burst after the last yes */
+.burst {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+  z-index: 4;
+}
+.burst span {
+  position: absolute;
+  color: var(--rose);
+  font-size: 1.6rem;
+  animation: burst 1.4s ease-out forwards;
+}
+@keyframes burst {
+  0%   { transform: rotate(var(--angle)) translateY(0) scale(0.4); opacity: 1; }
+  100% { transform: rotate(var(--angle)) translateY(calc(var(--dist) * -1)) scale(1.1); opacity: 0; }
+}
+
+/* music toggle */
+.mute {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--blush);
+  background: var(--paper);
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(228, 138, 168, 0.3);
+  transition: transform 0.2s;
+}
+.mute:hover { transform: scale(1.08); }
+
 .fade-in { animation: rise 0.7s ease; }
 
 @keyframes rise {
@@ -137,4 +304,39 @@ body {
 @media (max-width: 500px) {
   .letter { padding: 2rem 1.4rem; }
   .greeting { font-size: 1.9rem; }
+}
+
+/* final message page */
+.final {
+  position: relative;
+  z-index: 1;
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 0 1rem;
+}
+.final-line {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2.4rem, 8vw, 4.5rem);
+  color: var(--rose);
+  text-shadow: 0 4px 20px rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  animation-name: lineInOut;
+  animation-timing-function: ease;
+  animation-fill-mode: forwards;
+}
+.final-line.last {
+  animation-name: lineIn;
+  animation-duration: 1.4s !important;
+}
+@keyframes lineInOut {
+  0%   { opacity: 0; transform: translateY(12px) scale(0.97); }
+  30%  { opacity: 1; transform: translateY(0) scale(1); }
+  70%  { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-12px) scale(1.02); }
+}
+@keyframes lineIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
