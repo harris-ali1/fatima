@@ -6,7 +6,7 @@ const LETTER = {
   paragraphs: [
     "I've been thinking a lot about what happened, and I owe you a real apology. I'm sorry for how I acted and for hurting you. You didn't deserve that.",
     "I'm not writing this to make excuses. I just want you to know that I understand why you're upset, and I'm going to do better.",
-    'You mean so much to me. You are my world and my everything. If you are not in my world then that world should not exist. My dreams are for you, my future is for you, my duas are you, everything I do is for you. Agar tum nahi hou tou kuch nahi hai. I am sorry I just love you so much that I get scared, possessive and crazy, but that doesnt justify anything.',
+    'You mean so much to me. You are my world and my everything. If you are not in my world then that world should not exist. My dreams are for you, my future is for you, my duas are for you, everything I do is for you. Agar tum nahi hou tou kuch nahi hai. I am sorry I just love you so much that I get scared, possessive and crazy, but that doesnt justify anything.',
     'I am still learning so please bear with me. I love you more than anything in the world, and I promise you, there will be no more fights. I know I have said it before too, but this time is different.',
     'So lets hold hands, fix this and walk towards a better future together. Lets one day get married, and grow old together. You are my precious orange cat. And lastly, click the link that says "click here".'
   ],
