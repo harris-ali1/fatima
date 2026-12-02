@@ -196,8 +196,18 @@ body {
   background: linear-gradient(160deg, var(--powder-light), var(--powder) 55%, var(--blush));
   animation: rise 0.6s ease;
 }
+.cat-photo {
+  width: min(220px, 55vw);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid var(--paper);
+  box-shadow: 0 0 0 3px var(--blush), 0 14px 34px rgba(228, 138, 168, 0.45);
+  margin-bottom: 0.5rem;
+  animation: rise 0.9s ease;
+}
 .envelope {
-  font-size: 5rem;
+  font-size: 4rem;
   animation: bob 2s ease-in-out infinite;
 }
 .envelope-text {

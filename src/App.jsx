@@ -20,6 +20,9 @@ const VIDEO_SRC = '/video.mp4';
 
 // 🎵 Put the song in the /public folder with this name
 const SONG_SRC = '/song.mp3';
+
+// 🐱 Put the cat photo in the /public folder with this name
+const CAT_SRC = '/cat.jpg';
 const SONG_VOLUME = 0.35;
 const SONG_START = 126; // 2:06 — plays from here to the end, then loops back here
 
@@ -160,7 +163,7 @@ export default function App() {
     const t = setTimeout(() => {
       setLineIdx(0);
       setView('final');
-    }, 800);
+    }, 2200);
     return () => clearTimeout(t);
   }, [finalYes]);
 
@@ -194,6 +197,7 @@ export default function App() {
 
       {gate === 'blocked' && (
         <button className="envelope-screen" onClick={openLetter}>
+          <img className="cat-photo" src={CAT_SRC} alt="my precious orange cat" />
           <span className="envelope">💌</span>
           <span className="envelope-text">tap to open</span>
         </button>
