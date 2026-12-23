@@ -7,7 +7,7 @@ import { walk, walkCam, T_END } from './walk'
 import '@fontsource/great-vibes/400.css'
 
 const GHOSTS = 5                   // trail copies: each firefly leaves a short light streak while it flies (TouchDesigner feedback look)
-const MAX_TEXT = 9000, HEART_PTS = 64
+const MAX_TEXT = 14000, HEART_PTS = 64
 // small hearts around the words: [right, up, depth (m from the camera), size (m), order]
 const HEARTS = [[-1.25, 2.9, 6.6, 0.3, 0], [0.55, 3.55, 7.4, 0.32, 1], [-1.55, 0.55, 6.2, 0.24, 2], [1.5, 0.75, 6.6, 0.26, 3],
   [0.15, 3.9, 8.2, 0.24, 4], [-0.6, 0.0, 5.6, 0.19, 5], [0.9, 0.1, 5.9, 0.2, 6], [-2.0, 1.9, 7.8, 0.22, 7]]
@@ -49,7 +49,7 @@ export default function FireflyWords({ text = 'for you' }) {
           float wake = smoothstep(0.3 + aS.y * 0.4, 0.55 + aS.y * 0.4, uNight);
           vA = wake * (0.12 + 0.88 * blink) * (k < 0.5 ? 1.0 : flying * pow(1.0 - k / ${GHOSTS}.0, 2.0) * 0.7) * smoothstep(0.6, 2.0, -mv.z);
           vHeart = aS.w;
-          gl_PointSize = min((k < 0.5 ? (aS.w < 0.5 ? 2.6 : 4.2) : 2.4) * uPx * 7.0 / -mv.z * (1.0 + 0.4 * (1.0 - g)), 12.0 * uPx);
+          gl_PointSize = min((k < 0.5 ? (aS.w < 0.5 ? 2.1 : 4.2) : 2.4) * uPx * 7.0 / -mv.z * (1.0 + 0.4 * (1.0 - g)), 12.0 * uPx);
           gl_Position = projectionMatrix * mv;
         }`,
       fragmentShader: /* glsl */ `
@@ -104,7 +104,7 @@ export default function FireflyWords({ text = 'for you' }) {
       const midY = 230 - 70 + (LINE_H * (lines.length - 1)) / 2
       const img = cx.getImageData(0, 0, cv.width, cv.height).data
       const Rn = rng(2024), pts = []
-      for (let y = 0; y < cv.height; y += 3) for (let x = 0; x < cv.width; x += 3) if (img[(y * cv.width + x) * 4 + 3] > 140) pts.push([x + (Rn() - 0.5) * 0.8, y + (Rn() - 0.5) * 0.8])
+      for (let y = 0; y < cv.height; y += 2) for (let x = 0; x < cv.width; x += 2) if (img[(y * cv.width + x) * 4 + 3] > 140) pts.push([x + (Rn() - 0.5) * 0.8, y + (Rn() - 0.5) * 0.8])
       while (pts.length > MAX_TEXT) pts.splice(Math.floor(Rn() * pts.length), 1)
       const items = []     // [center, offset, kind, gatherStart, riseStart]
       for (const [x, y] of pts) {
@@ -143,6 +143,6 @@ export default function FireflyWords({ text = 'for you' }) {
     return () => { dead = true }
   }, [geo, points, text])
 
-  useFrame(() => { points.material.uniforms.uT.value = walk.t })
+  useFrame(({ gl }) => { const u = points.material.uniforms; u.uT.value = walk.t; u.uPx.value = gl.getPixelRatio() })
   return <primitive object={points} />
 }

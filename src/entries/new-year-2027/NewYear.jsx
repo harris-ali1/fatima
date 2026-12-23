@@ -164,7 +164,7 @@ export default function NewYear() {
       <div className="ny-canvas" aria-hidden="true">
         <Canvas
           shadows
-          dpr={[1, quality === 'low' ? 1.25 : 1.6]}
+          dpr={['midnight', 'done'].includes(phase) ? [1, 2] : [1, quality === 'low' ? 1.25 : 1.6]}   // full sharpness for the fireflies at midnight
           gl={{ antialias: false, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
           camera={{ fov: 55, near: 0.05, far: 2000, position: [0, 12, 40] }}
           onCreated={() => setReady(true)}
@@ -205,10 +205,10 @@ export default function NewYear() {
         )}
       </div>
 
-      {/* midnight */}
+      {/* midnight
       <div className={`ny-clock ${['midnight', 'done'].includes(phase) ? 'on' : ''}`}>
         <span>00:00 · January 1, 2027</span>
-      </div>
+      </div> */}
 
       {/* progress + controls */}
       {!['gate', 'intro'].includes(phase) && phase !== 'done' && (
