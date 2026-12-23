@@ -140,3 +140,6 @@
 @media (max-width: 600px) {
   .page { padding-top: 4.5rem; }
 }
+
+/* shown for a moment while an entry's code downloads */
+.entry-loading { position: fixed; inset: 0; background: #e9c59a; }

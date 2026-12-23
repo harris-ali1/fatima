@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, Suspense } from 'react';
 import { ENTRIES } from './journal/entries.js';
 import JournalPanel from './journal/JournalPanel.jsx';
 
@@ -37,7 +37,9 @@ export default function App() {
   return (
     <>
       {/* key = slug, so each entry starts fresh (its own song, video, state) */}
-      <Page key={slug} />
+      <Suspense fallback={<div className="entry-loading" aria-label="Loading" />}>
+        <Page key={slug} />
+      </Suspense>
       <JournalPanel open={panelOpen} setOpen={setPanelOpen} current={slug} go={go} />
     </>
   );
