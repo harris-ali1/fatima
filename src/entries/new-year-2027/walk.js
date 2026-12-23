@@ -6,8 +6,10 @@ import { PATH, heightAt } from './garden/world/terrain'
 import { SUN, FOG } from './garden/world/Landscape'
 import { tod, todAt, sm, MOON } from './garden/night/tod'
 
-export const STOP_COUNT = 11                       // February … December
-export const stopTime = (k) => 1 + k * 1.15        // walk time of each stop (golden hour → night)
+// ✏️ Must equal the number of entries in STOPS (NewYear.jsx): 3 intro lines + February … December = 14
+export const STOP_COUNT = 16
+const STEP = 11.5 / (STOP_COUNT - 1)               // spacing, so the last stop always lands at nightfall
+export const stopTime = (k) => 1 + k * STEP        // walk time of each stop (golden hour → night)
 export const T_LAST = stopTime(STOP_COUNT - 1)     // December
 export const T_END = 20                            // midnight: fireflies have finished writing
 
@@ -58,7 +60,7 @@ function pathParam(t) {
 /** where lily k stands: a little ahead of its stop, on alternating sides of the path */
 const _a = new THREE.Vector3(), _b = new THREE.Vector3()
 export function lilySpot(k, out = new THREE.Vector3()) {
-  const p = pathParam(stopTime(k)) + 0.019
+  const p = pathParam(stopTime(k)) + Math.min(0.019, ((P_LAST - P_FIRST) / (STOP_COUNT - 1)) * 0.8)
   PATH.getPointAt(p, _a); PATH.getTangentAt(p, _b)
   const side = (k % 2 ? 1 : -1) * 0.5
   const x = _a.x - _b.z * side, z = _a.z + _b.x * side
@@ -82,9 +84,9 @@ export function walkCam(t, intro, pos, look, fwd = new THREE.Vector3()) {
 
   // at a stop, turn gently toward that stop's lily
   if (t < T_LAST + 1) {
-    const k = THREE.MathUtils.clamp(Math.round((t - stopTime(0)) / 1.15), 0, STOP_COUNT - 1)
-    const w = 1 - sm(0, 0.75, Math.abs(t - stopTime(k)))
-    if (w > 0) look.lerp(_l.copy(LILIES[k]).setY(LILIES[k].y + LILY_HEAD * 0.95), 0.85 * w)
+    const k = THREE.MathUtils.clamp(Math.round((t - stopTime(0)) / STEP), 0, STOP_COUNT - 1)
+    const w = 1 - sm(0, Math.min(0.75, STEP * 0.65), Math.abs(t - stopTime(k)))
+    if (w > 0) look.lerp(_l.copy(LILIES[k]).setY(LILIES[k].y + LILY_HEAD * 0.95 + 0.42), 0.85 * w)   // aim a little above the lily so it sits below the message
   }
 
   // intro: start high over the garden and glide down onto the path

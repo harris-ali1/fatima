@@ -7,7 +7,7 @@ import { walk, walkCam, T_END } from './walk'
 import '@fontsource/great-vibes/400.css'
 
 const GHOSTS = 5                   // trail copies: each firefly leaves a short light streak while it flies (TouchDesigner feedback look)
-const MAX_TEXT = 6500, HEART_PTS = 64
+const MAX_TEXT = 9000, HEART_PTS = 64
 // small hearts around the words: [right, up, depth (m from the camera), size (m), order]
 const HEARTS = [[-1.25, 2.9, 6.6, 0.3, 0], [0.55, 3.55, 7.4, 0.32, 1], [-1.55, 0.55, 6.2, 0.24, 2], [1.5, 0.75, 6.6, 0.26, 3],
   [0.15, 3.9, 8.2, 0.24, 4], [-0.6, 0.0, 5.6, 0.19, 5], [0.9, 0.1, 5.9, 0.2, 6], [-2.0, 1.9, 7.8, 0.22, 7]]
@@ -49,7 +49,7 @@ export default function FireflyWords({ text = 'for you' }) {
           float wake = smoothstep(0.3 + aS.y * 0.4, 0.55 + aS.y * 0.4, uNight);
           vA = wake * (0.12 + 0.88 * blink) * (k < 0.5 ? 1.0 : flying * pow(1.0 - k / ${GHOSTS}.0, 2.0) * 0.7) * smoothstep(0.6, 2.0, -mv.z);
           vHeart = aS.w;
-          gl_PointSize = min((k < 0.5 ? 3.4 + aS.w * 0.8 : 2.4) * uPx * 7.0 / -mv.z * (1.0 + 0.4 * (1.0 - g)), 12.0 * uPx);
+          gl_PointSize = min((k < 0.5 ? (aS.w < 0.5 ? 2.6 : 4.2) : 2.4) * uPx * 7.0 / -mv.z * (1.0 + 0.4 * (1.0 - g)), 12.0 * uPx);
           gl_Position = projectionMatrix * mv;
         }`,
       fragmentShader: /* glsl */ `
@@ -77,23 +77,44 @@ export default function FireflyWords({ text = 'for you' }) {
       const R = new THREE.Vector3(-F.z, 0, F.x), U = new THREE.Vector3(0, 1, 0)
       points.material.uniforms.uR.value.copy(R)
       const C = E.clone().addScaledVector(F, 7).addScaledVector(U, 1.75)
-      // sample the words from a canvas
-      const cv = document.createElement('canvas'); cv.width = 2400; cv.height = 420
+      // sample the words from a canvas: thicker strokes so the script stays readable,
+      // and on a tall phone screen the words split into two lines so they can be bigger
+      const aspect = window.innerWidth / Math.max(window.innerHeight, 1)
+      const words = text.split(' ')
+      let lines = [text]
+      if (aspect < 1 && words.length > 1) {
+        let best = 1, diff = Infinity
+        for (let i = 1; i < words.length; i++) {
+          const d = Math.abs(words.slice(0, i).join(' ').length - words.slice(i).join(' ').length)
+          if (d < diff) { diff = d; best = i }
+        }
+        lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')]
+      }
+      const LINE_H = 250
+      const cv = document.createElement('canvas'); cv.width = 2400; cv.height = 170 + LINE_H * lines.length
       const cx = cv.getContext('2d')
-      cx.font = '220px "Great Vibes"'; cx.textAlign = 'center'; cx.textBaseline = 'alphabetic'; cx.fillStyle = '#fff'
-      cx.fillText(text, 1200, 280)
-      const w = cx.measureText(text).width, scale = 2.9 / w
+      cx.font = '220px "Great Vibes"'; cx.textAlign = 'center'; cx.textBaseline = 'alphabetic'
+      cx.fillStyle = '#fff'; cx.strokeStyle = '#fff'; cx.lineWidth = 9; cx.lineJoin = 'round'
+      lines.forEach((ln, i) => { const y = 230 + i * LINE_H; cx.strokeText(ln, 1200, y); cx.fillText(ln, 1200, y) })
+      const w = Math.max(...lines.map((ln) => cx.measureText(ln).width)) + 9
+      // the visible sky is about 7.3 m tall at 7 m away; use most of its width
+      const viewW = 2 * 7 * Math.tan((55 / 2) * Math.PI / 180) * aspect
+      const textW = Math.min(6, Math.max(2.4, viewW * 0.84))
+      const scale = textW / w
+      const midY = 230 - 70 + (LINE_H * (lines.length - 1)) / 2
       const img = cx.getImageData(0, 0, cv.width, cv.height).data
       const Rn = rng(2024), pts = []
-      for (let y = 0; y < cv.height; y += 3) for (let x = 0; x < cv.width; x += 3) if (img[(y * cv.width + x) * 4 + 3] > 140) pts.push([x + (Rn() - 0.5) * 1.8, y + (Rn() - 0.5) * 1.8])
+      for (let y = 0; y < cv.height; y += 3) for (let x = 0; x < cv.width; x += 3) if (img[(y * cv.width + x) * 4 + 3] > 140) pts.push([x + (Rn() - 0.5) * 0.8, y + (Rn() - 0.5) * 0.8])
       while (pts.length > MAX_TEXT) pts.splice(Math.floor(Rn() * pts.length), 1)
       const items = []     // [center, offset, kind, gatherStart, riseStart]
       for (const [x, y] of pts) {
-        const off = new THREE.Vector3().addScaledVector(R, (x - 1200) * scale).addScaledVector(U, -(y - 215) * scale)
-        items.push([C, off, 0, 15.2 + ((x - 1200 + w / 2) / w) * 1.9 + Rn() * 0.35, 99])     // written left to right
+        const off = new THREE.Vector3().addScaledVector(R, (x - 1200) * scale).addScaledVector(U, -(y - midY) * scale)
+        const line = Math.min(lines.length - 1, Math.max(0, Math.round((y - 230 + 70) / LINE_H)))
+        const along = (x - 1200 + w / 2) / w
+        items.push([C, off, 0, 15.2 + ((line + along) / lines.length) * 1.9 + Rn() * 0.35, 99])     // written left to right, line by line
       }
       for (const [r, u, d, sz, ord] of HEARTS) {
-        const hc = E.clone().addScaledVector(F, d).addScaledVector(R, r).addScaledVector(U, u)
+        const hc = E.clone().addScaledVector(F, d).addScaledVector(R, r * Math.max(1, textW / 2.9)).addScaledVector(U, u)   // spread out around wider words
         const t0 = 13.2 + ord * 0.38
         for (let i = 0; i < HEART_PTS; i++) {
           const a = (i / HEART_PTS) * Math.PI * 2

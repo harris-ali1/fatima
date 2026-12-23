@@ -8,41 +8,34 @@ import '@fontsource/cormorant-garamond/500-italic.css'
 import '@fontsource/great-vibes/400.css'
 import './newyear.css'
 
-// ✏️ One line for every month you've been together (February → December)
+// ✏️ One entry per stop. `month` is optional — leave it out for lines without a month.
+// If you add or remove entries, update STOP_COUNT in walk.js to match.
 const STOPS = [
-  { month: 'February', text: 'The month we met. February 23rd was the first time we talked.' },
-  { month: 'March', text: '[Your March message]' },
-  { month: 'April', text: '[Your April message]' },
-  { month: 'May', text: '[Your May message]' },
+  {text: 'Hi beautiful. Thank you for coming into my life this year. I appreciate you more than you know. I love you so much that whenever I try to express it wallahi I get teary.'}, 
+  {text: 'I made this garden of lilies for you. The best part is that this garden will never wilt.'},
+  {text: 'And I chose this song because this song is about falling so deeply in love with someone that you just cannot express it with words. And thats how I feel. '},
+  {text: 'Its like this song is made for us. And so, I am about to take you on a walk full of memories.'},
+  {text: 'Pretend we are holding hands tho'},
+  { month: 'February', text: 'The month we met. February 23rd was the first time we talked. Feb 25th was our first call and it went so well, it felt like we have known each other for years. And thats when we both knew that this is it' },
+  { month: 'March', text: 'We talked a lot this month, and started opening up to each other. We also had our second call and it was a 3hr call. That is when we started being ourselves and when I caught feelings and realized that you are the one for me.' },
+  { month: 'April', text: 'April we was adventurous. You went for Umrah, and I started missing you a lot. That was a realization that your absence really gets to me. We also exchanged each others shows. I watched the Lando documentary and you watched 3 eps of Attack on Titan' },
+  { month: 'May', text: 'In May, we started ragebaitmaxxing. We started getting super chill with each other and started bantering a little too much, perhaps its because we started opening up to each other more. It was also our first Eid (not officially ofc).' },
   { month: 'June', text: '[Your June message]' },
   { month: 'July', text: '[Your July message]' },
   { month: 'August', text: '[Your August message]' },
   { month: 'September', text: '[Your September message]' },
   { month: 'October', text: '[Your October message]' },
-  { month: 'November', text: '[Your November message]' },
-  { month: 'December', text: '[Your December message]' },
+  { month: 'November', text: 'The best month of 2026 and the best month of my life because I got to see you. It was a realization of how much I love you, and how much you mean to me. It was a realization that I will do everything and anything to spend my life with you, have a future with you, and grow old with you. Fatima, after meeting you I realized that you are all that matters to me. It was a realization that I love you more than anything. And holyshit I got emotional typing it. ' },
+  { month: 'December', text: 'December was our worst month. But this too is an obstacle that we can overcome. It does not change the fact that I love you so much, and I still want to marry you. I cannot even imagine a life without you anymore. I want to walk into 2027 with you and I want to walk into every year with you. You are my treasure, the love of my life, my strength, my weakness, my peace and my happiness. Fatima Sohail, I love you so much. I need you in my life, and I will fight for you until the day I die. ' },
 ]
 
 // ✏️ What the fireflies write in the sky at midnight
 const FIREFLY_WORDS = 'Happy New Year'
 
-// ✏️ The question at the very end
-const QUESTION = "let's build our future together"
-
 // 🎵 This entry's song (put it in /public). Starts at SONG_START seconds and loops from there.
 const SONG_SRC = '/alfaaz.mp3'
 const SONG_START = 11
 const SONG_VOLUME = 0.35
-
-// 📬 Her answer is emailed to you, like on the apology page
-const FORMSPREE_URL = 'https://formspree.io/f/mqpqrnpr'
-const recordAnswer = (question, answer) => {
-  fetch(FORMSPREE_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ entry: 'New Year 2027', question, answer, time: new Date().toLocaleString() }),
-  }).catch(() => {})
-}
 
 // Phones get the lighter garden; ?q=low|medium|high overrides
 const pickQuality = () => {
@@ -64,13 +57,14 @@ function useLoading() {
   return pct
 }
 
+if (STOPS.length !== STOP_COUNT) console.warn(`NewYear: STOPS has ${STOPS.length} entries but STOP_COUNT in walk.js is ${STOP_COUNT}. Make them match.`)
+
 export default function NewYear() {
-  // phase: 'gate' → 'intro' → 'moving' | 'stop' → 'midnight' → 'question' → 'done'
+  // phase: 'gate' → 'intro' → 'moving' | 'stop' → 'midnight' → 'done'
   const [phase, setPhase] = useState('gate')
   const [stop, setStop] = useState(0)
   const [ready, setReady] = useState(false)
   const [muted, setMuted] = useState(false)
-  const [answered, setAnswered] = useState(false)
   const [quality] = useState(pickQuality)
   const pct = useLoading()
   const songRef = useRef(null)
@@ -80,13 +74,13 @@ export default function NewYear() {
     walk.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     walk.t = stopTime(0); walk.tween = null; walk.intro = 0; walk.introTween = null
     walk.bloomAt.fill(Infinity)
-    // ?stop=k jumps straight to a stop (for testing): ?stop=11 = midnight
+    // ?stop=k jumps straight to a stop (for testing): ?stop=0 is the first line, ?stop=STOP_COUNT is midnight
     const s = new URLSearchParams(window.location.search).get('stop')
     if (s !== null) {
       const k = Math.min(STOP_COUNT, Math.max(0, parseInt(s, 10) || 0))
       walk.intro = 1
       for (let i = 0; i <= Math.min(k, STOP_COUNT - 1); i++) walk.bloomAt[i] = -100
-      if (k === STOP_COUNT) { walk.t = T_END; setStop(STOP_COUNT - 1); setPhase('question') }
+      if (k === STOP_COUNT) { walk.t = T_END; setStop(STOP_COUNT - 1); setPhase('done') }
       else { walk.t = stopTime(k); setStop(k); setPhase('stop') }
     }
   }, [])
@@ -134,7 +128,7 @@ export default function NewYear() {
       glideTo(stopTime(next), 2.8, () => { setStop(next); setPhase('stop') })
     } else {
       setPhase('midnight')
-      glideTo(T_END, 9, () => setPhase('question'))
+      glideTo(T_END, 9, () => setPhase('done'))
     }
   }, [phase, stop])
 
@@ -157,17 +151,9 @@ export default function NewYear() {
     return () => window.removeEventListener('keydown', onKey)
   })
 
-  const answer = (e) => {
-    e.stopPropagation()
-    if (answered) return
-    setAnswered(true)
-    recordAnswer(QUESTION, 'yes')
-    setTimeout(() => setPhase('done'), 2400)
-  }
-
   const showMsg = phase === 'stop'
   const msg = STOPS[stop] || STOPS[STOPS.length - 1]
-  const dots = [...STOPS.map((s) => s.month), 'Midnight']
+  const dots = [...STOPS.map((s, i) => s.month || `Stop ${i + 1}`), 'Midnight']
 
   return (
     <div className="ny" onClick={() => (phase === 'gate' ? begin() : advance())}>
@@ -211,46 +197,28 @@ export default function NewYear() {
       <div className={`ny-msg ${showMsg ? 'on' : ''}`} aria-live="polite">
         {showMsg && (
           <div key={stop}>
-            <p className="ny-month">{msg.month}</p>
+            {msg.month && <p className="ny-month">{msg.month}</p>}
             <p className="ny-text">{msg.text}</p>
           </div>
         )}
       </div>
 
       {/* midnight */}
-      <div className={`ny-clock ${['midnight', 'question', 'done'].includes(phase) ? 'on' : ''}`}>
+      <div className={`ny-clock ${['midnight', 'done'].includes(phase) ? 'on' : ''}`}>
         <span>00:00 · January 1, 2027</span>
       </div>
-
-      {phase === 'question' || phase === 'done' ? (
-        <div className={`ny-question ${phase === 'done' ? 'gone' : ''}`} onClick={(e) => e.stopPropagation()}>
-          <p className="ny-q">{QUESTION}</p>
-          <div className="ny-q-buttons">
-            <button className={`ny-yes ${answered ? 'chosen' : ''}`} onClick={answer}>yes</button>
-            <button className={`ny-yes ${answered ? 'chosen' : ''}`} onClick={answer}>yes</button>
-          </div>
-        </div>
-      ) : null}
-
-      {answered && (
-        <div className="ny-burst" aria-hidden="true">
-          {Array.from({ length: 24 }, (_, i) => (
-            <span key={i} style={{ '--x': `${Math.cos((i / 24) * Math.PI * 2) * (120 + (i % 3) * 50)}px`, '--y': `${Math.sin((i / 24) * Math.PI * 2) * (120 + (i % 3) * 50)}px`, animationDelay: `${(i % 4) * 0.05}s` }}>♥</span>
-          ))}
-        </div>
-      )}
 
       {/* progress + controls */}
       {!['gate', 'intro'].includes(phase) && phase !== 'done' && (
         <div className="ny-bar" onClick={(e) => e.stopPropagation()}>
           <div className="ny-dots" aria-label={`Stop ${stop + 1} of ${dots.length}`}>
             {dots.map((m, i) => (
-              <span key={m} className={`ny-dot ${i === stop && phase !== 'midnight' && phase !== 'question' ? 'here' : ''} ${i < stop || (i === stop) || (i === dots.length - 1 && ['midnight', 'question'].includes(phase)) ? 'seen' : ''}`} title={m} />
+              <span key={i} className={`ny-dot ${i === stop && phase !== 'midnight' ? 'here' : ''} ${i <= stop || (i === dots.length - 1 && phase === 'midnight') ? 'seen' : ''}`} title={m} />
             ))}
           </div>
           {phase === 'stop' && (
             <div className="ny-nav">
-              <button className="ny-back" onClick={back} disabled={stop === 0} aria-label="Go back a month">‹</button>
+              <button className="ny-back" onClick={back} disabled={stop === 0} aria-label="Go back">‹</button>
               <button className="ny-next" onClick={(e) => { e.stopPropagation(); advance() }}>
                 {stop < STOP_COUNT - 1 ? 'tap to keep walking' : 'walk to midnight ✨'}
               </button>
