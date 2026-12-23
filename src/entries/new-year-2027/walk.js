@@ -7,7 +7,7 @@ import { SUN, FOG } from './garden/world/Landscape'
 import { tod, todAt, sm, MOON } from './garden/night/tod'
 
 // ✏️ Must equal the number of entries in STOPS (NewYear.jsx): 3 intro lines + February … December = 14
-export const STOP_COUNT = 16
+export const STOP_COUNT = 17
 const STEP = 11.5 / (STOP_COUNT - 1)               // spacing, so the last stop always lands at nightfall
 export const stopTime = (k) => 1 + k * STEP        // walk time of each stop (golden hour → night)
 export const T_LAST = stopTime(STOP_COUNT - 1)     // December

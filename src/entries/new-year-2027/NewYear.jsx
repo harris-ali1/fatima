@@ -11,23 +11,25 @@ import './newyear.css'
 // ✏️ One entry per stop. `month` is optional — leave it out for lines without a month.
 // If you add or remove entries, update STOP_COUNT in walk.js to match.
 const STOPS = [
-  {text: 'Hi beautiful. Thank you for coming into my life this year. I appreciate you more than you know. I love you so much that whenever I try to express it wallahi I get teary.'}, 
-  {text: 'I made this garden of lilies for you. The best part is that this garden will never wilt.'},
-  {text: 'And I chose this song because this song is about falling so deeply in love with someone that you just cannot express it with words. And thats how I feel. '},
-  {text: 'Its like this song is made for us. And so, I am about to take you on a walk full of memories.'},
-  {text: 'Pretend we are holding hands tho'},
-  { month: 'February', text: 'The month we met. February 23rd was the first time we talked. Feb 25th was our first call and it went so well, it felt like we have known each other for years. And thats when we both knew that this is it' },
-  { month: 'March', text: 'We talked a lot this month, and started opening up to each other. We also had our second call and it was a 3hr call. That is when we started being ourselves and when I caught feelings and realized that you are the one for me.' },
-  { month: 'April', text: 'April we was adventurous. You went for Umrah, and I started missing you a lot. That was a realization that your absence really gets to me. We also exchanged each others shows. I watched the Lando documentary and you watched 3 eps of Attack on Titan' },
-  { month: 'May', text: 'In May, we started ragebaitmaxxing. We started getting super chill with each other and started bantering a little too much, perhaps its because we started opening up to each other more. It was also our first Eid (not officially ofc).' },
-  { month: 'June', text: '[Your June message]' },
-  { month: 'July', text: '[Your July message]' },
-  { month: 'August', text: '[Your August message]' },
-  { month: 'September', text: '[Your September message]' },
-  { month: 'October', text: '[Your October message]' },
-  { month: 'November', text: 'The best month of 2026 and the best month of my life because I got to see you. It was a realization of how much I love you, and how much you mean to me. It was a realization that I will do everything and anything to spend my life with you, have a future with you, and grow old with you. Fatima, after meeting you I realized that you are all that matters to me. It was a realization that I love you more than anything. And holyshit I got emotional typing it. ' },
-  { month: 'December', text: 'December was our worst month. But this too is an obstacle that we can overcome. It does not change the fact that I love you so much, and I still want to marry you. I cannot even imagine a life without you anymore. I want to walk into 2027 with you and I want to walk into every year with you. You are my treasure, the love of my life, my strength, my weakness, my peace and my happiness. Fatima Sohail, I love you so much. I need you in my life, and I will fight for you until the day I die. ' },
+  { text: "Hi beautiful. Thank you for coming into my life this year. I appreciate you more than you know. I love you so much that whenever I try to express it, wallahi, I get teary." },
+  { text: "I made this garden of lilies for you. The best part is that this garden will never wilt." },
+  { text: "And I chose this song because it is about falling so deeply in love with someone that you just cannot express it with words. And that's how I feel." },
+  { text: "It's like this song was made for us. And so, I am about to take you on a walk full of memories." },
+  { text: "Pretend we are holding hands tho." },
+  { month: 'February', text: "The month we met. February 23rd was the first time we talked. Feb 25th was our first call, and it went so well, it felt like we had known each other for years. And that's when we both knew that this was it." },
+  { month: 'March', text: "We talked a lot this month and started opening up to each other. We also had our second call, and it was a 3hr call. That is when we started being ourselves, and when I caught feelings and realized that you are the one for me." },
+  { month: 'April', text: "In April, we were adventurous. You went for Umrah, and I started missing you a lot. That was a realization that your absence really gets to me. We also exchanged each other's shows. I watched the Lando documentary, and you watched 3 eps of Attack on Titan." },
+  { month: 'May', text: "In May, we started ragebaitmaxxing. We started getting super chill with each other and started bantering a little too much. Perhaps it's because we started opening up to each other more. It was also our first Eid (not officially ofc)." },
+  { month: 'June', text: "The month of the World Cup. We were so invested in it. You were rooting for Ronaldo, and I was rooting for Haaland. It was a fun, adventurous month. It was also the month when my insecurities started kicking in, because I started realizing I was falling in love with you." },
+  { month: 'July', text: "Another month of the World Cup. The finals were close, and you were constantly ragebaiting me over Messi, and then when Argentina lost, you were so happy and ragebaitmaxxing. I also started going on nature walks and imagining that you were on these walks with me. Weird, right? I know, but I could not help it. My love started growing so much that even an hour of your absence was torturing me." },
+  { month: 'August', text: "This was the month when you were so nice to me :((. It made me fall in love with you so much more and made me realize that, wow, I am truly crazy about this girl, and I need to wife her up asap. This was also the month when I first saw the orange cat and instantly thought to myself that it's you HAHA." },
+  { month: 'September', text: "We started sharing scenery pics quite a lot. I remember I messed up my wrist this month, and the way you showed genuine care felt so wholesome that I didn't want to recover :(. It made me realize that I want nothing more than your care, being important to you, and just being loved/liked by you. That would be my greatest blessing. Damn it, man, I don't understand why I get teary when I try to express my feelings for you." },
+  { month: 'October', text: "We started planning for Pakistan, and I was so excited and nervous. But this felt great, because October is my fav month of the year, and being able to look forward to seeing you made my heart melt. You also showed me that sad-face picture of you, and my heart just couldn't take it because you looked so cute. Every day, I started praying that our meeting would go well. At some point, when November was getting closer, it felt unreal. It felt like a dream that I was about to see you soon." },
+  { month: 'November', text: "The best month of 2026 and the best month of my life, because I got to see you. It was a realization of how much I love you and how much you mean to me. It was a realization that I will do everything and anything to spend my life with you, have a future with you, and grow old with you. Fatima, after meeting you, I realized that you are all that matters to me. It was a realization that I love you more than anything. And holy shit, I got emotional typing it." },
+  { month: 'December', text: "December was our worst month. But this too is an obstacle that we can overcome. It does not change the fact that I love you so much, and I still want to marry you. I cannot even imagine a life without you anymore. I want to walk into 2027 with you, and I want to walk into every year with you. You are my treasure, the love of my life, my strength, my weakness, my peace and my happiness. Fatima Sohail, I love you so much. I need you in my life, and I will fight for you until the day I die." },
+  { text: "Congrats, you made it to the end. I know we have been having issues and disagreements, and I am truly sorry about it. I get jealous, insecure and scared. I am not making excuses, but I just love you so much, Fatima. You are everything to me. You are my whole world. No matter how much I express my love for you, it's not enough. I can only prove it by giving you the best future possible. I am sorry for our issues and struggles. I am trying to do better, because I want to grow old with you. I don't know if I am pathetic or just so crazy in love that I started crying like a baby when I got to this point of making this. I promise I am not a crybaby, I guess when you love someone too much, and you cant contain your love yet also struggle to express it, your body starts expressing it in the form of tears. Every day, I am fighting my own mental battle with being unemployed. Every day, it scares me that I might lose you, if not to unemployment, then maybe to something stupid, like my weakness and my anxiety. I hate myself for being this pathetic sometimes, but I feel like you are the only one with whom I can be this vulnerable. I am sorry. I really want to grow old with you. I want to spend my entire life with you. And inshallah, 2027 will be our year. Perhaps 365 days from now we will look back to this and tell each other that we finally made it" },
 ]
+
 
 // ✏️ What the fireflies write in the sky at midnight
 const FIREFLY_WORDS = 'Happy New Year'
@@ -196,7 +198,7 @@ export default function NewYear() {
       {/* the month's message */}
       <div className={`ny-msg ${showMsg ? 'on' : ''}`} aria-live="polite">
         {showMsg && (
-          <div key={stop}>
+          <div key={stop} className={msg.text.length > 650 ? 'long' : ''}>
             {msg.month && <p className="ny-month">{msg.month}</p>}
             <p className="ny-text">{msg.text}</p>
           </div>

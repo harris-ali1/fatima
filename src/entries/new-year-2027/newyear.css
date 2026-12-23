@@ -69,12 +69,16 @@
 .ny-text { margin-top: 0.45rem; font: 500 clamp(1.22rem, 4.5vw, 1.75rem)/1.38 'Cormorant Garamond', serif; }
 .ny-month + .ny-text { margin-top: 0.45rem; }
 .ny-msg > div > .ny-text:first-child { margin-top: 0; }
+/* very long messages (like the last one): a wider panel and smaller text so it all fits */
+.ny-msg > div.long { max-width: 780px; padding: 1rem 1.3rem 1.1rem; }
+.ny-msg > div.long .ny-text { font-size: clamp(0.98rem, 3.6vw, 1.28rem); line-height: 1.34; }
 /* short screens (small phones, landscape): slightly smaller text so long messages still fit */
 @media (max-height: 720px) {
   .ny-msg { top: 4.25rem; }
   .ny-msg > div { padding: 0.9rem 1.1rem 1rem; }
   .ny-month { font-size: 2rem; }
   .ny-text { font-size: 1.08rem; line-height: 1.32; }
+  .ny-msg > div.long .ny-text { font-size: 0.92rem; line-height: 1.3; }
 }
 
 /* ---------- midnight ---------- */
